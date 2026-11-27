@@ -1,22 +1,48 @@
 package vazkii.neat;
 
-import com.mojang.blaze3d.pipeline.BlendFunction;
-import com.mojang.blaze3d.pipeline.ColorTargetState;
-import com.mojang.blaze3d.pipeline.RenderPipeline;
-
+import com.mojang.blaze3d.vertex.DefaultVertexFormat;
+import com.mojang.renderpearl.api.pipeline.*;
 import net.minecraft.client.renderer.BindGroupLayouts;
 import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.oit.OitPipelineSet;
 import net.minecraft.resources.Identifier;
 
 public class NeatRenderPipelines {
 
-	public static final RenderPipeline ENTITY_ADDITIVE_TRANSLUCENT_PIPELINE = RenderPipelines.register(
-			RenderPipeline.builder(RenderPipelines.ENTITY_SNIPPET)
-					.withLocation(Identifier.parse("neat:pipeline/entity_additive_translucent"))
+	public static final RenderPipeline NEAT_PIPELINE_BASE = RenderPipelines.register(
+			RenderPipeline.builder(RenderPipelines.ENTITY_EMISSIVE_SNIPPET)
+					.withLocation("pipeline/entity_translucent_emissive_additive")
 					.withShaderDefine("ALPHA_CUTOUT", 0.01F)
+					.withShaderDefine("PER_FACE_LIGHTING")
 					.withBindGroupLayout(BindGroupLayouts.SAMPLER1)
 					.withColorTargetState(new ColorTargetState(BlendFunction.TRANSLUCENT_PREMULTIPLIED_ALPHA))
 					.withCull(false)
+					.withDepthStencilState(new DepthStencilState(CompareOp.GREATER_THAN_OR_EQUAL, false))
 					.build()
 	);
+
+	public static final RenderPipeline.Snippet OIT_NEAT_SNIPPET = RenderPipeline.builder()
+			.withBindGroupLayout(BindGroupLayouts.DYNAMIC_TRANSFORMS)
+			.withBindGroupLayout(BindGroupLayouts.FOG)
+			.withBindGroupLayout(BindGroupLayouts.LIGHTING)
+			.withBindGroupLayout(BindGroupLayouts.SAMPLER0)
+			.withVertexShader("core/entity")
+			.withFragmentShader("core/entity")
+			.withVertexBinding(0, DefaultVertexFormat.ENTITY)
+			.withPrimitiveTopology(PrimitiveTopology.QUADS)
+			.withDepthStencilState(new DepthStencilState(CompareOp.GREATER_THAN_OR_EQUAL, false))
+			.withShaderDefine("ALPHA_CUTOUT", 0.01F)
+			.buildSnippet();
+
+	public static final OitPipelineSet OIT_NEAT_PIPELINE_SET = RenderPipelines.register(
+			OitPipelineSet.builder("neat_entity_emissive", RenderPipeline.builder(OIT_NEAT_SNIPPET).withCull(false))
+					.withAccumulateModifier(
+							accumulate -> accumulate
+									.withShaderDefine("PER_FACE_LIGHTING")
+									.withShaderDefine("EMISSIVE")
+									.withBindGroupLayout(BindGroupLayouts.SAMPLER1)
+					)
+					.build()
+	);
+
 }

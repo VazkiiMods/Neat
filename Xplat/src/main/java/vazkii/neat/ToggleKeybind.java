@@ -1,12 +1,13 @@
 package vazkii.neat;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.KeyMapping;
-
-import org.lwjgl.glfw.GLFW;
 
 public class ToggleKeybind {
 
-	public static final KeyMapping KEY = new KeyMapping("neat.keybind.toggle", GLFW.GLFW_KEY_UNKNOWN, KeyMapping.Category.MISC);
+	public static final KeyMapping KEY = new KeyMapping(
+			"neat.keybind.toggle", InputConstants.UNKNOWN.getValue(),
+			KeyMapping.Category.MISC);
 
 	public static void handle() {
 		while (KEY.consumeClick()) {

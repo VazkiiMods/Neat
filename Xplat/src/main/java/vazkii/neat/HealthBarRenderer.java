@@ -77,8 +77,8 @@ public class HealthBarRenderer {
 		poseStack.pushPose();
 		//poseStack.translate(x, y, z); since moving to dispatcher
 		poseStack.translate(0, livingState.boundingBoxHeight + 0.4F + NeatConfig.instance.heightAbove(), 0);
-		poseStack.mulPose(camera.orientation);
-		poseStack.mulPose(Axis.YP.rotationDegrees(180));
+		poseStack.rotate(camera.orientation);
+		poseStack.rotateDegrees(Axis.YP, 180F);
 
 		// Plate background, bars, and text operate with globalScale, but icons don't
 		poseStack.pushPose();
@@ -87,7 +87,7 @@ public class HealthBarRenderer {
 		// Background
 		if (NeatConfig.instance.drawBackground()) {
 
-			nodeCollector.submitCustomGeometry(poseStack, NeatRenderType.BACKGROUND_RENDER_TYPE, ((pose, consumer) -> {
+			nodeCollector.submitCustomGeometry(poseStack, NeatRenderType.BAR_RENDER_TYPE, ((pose, consumer) -> {
 				float padding = NeatConfig.instance.backgroundPadding();
 				int bgHeight = NeatConfig.instance.backgroundHeight();
 				if (!NeatConfig.instance.showEntityName()) {
@@ -238,7 +238,7 @@ public class HealthBarRenderer {
 		// Need to negate X due to our rotation below
 		poseStack.translate(-dx, dy + NeatConfig.instance.iconOffsetY(), dz);
 		poseStack.scale(iconScale, iconScale, iconScale);
-		poseStack.mulPose(Axis.YP.rotationDegrees(180F));
+		poseStack.rotateDegrees(Axis.YP, 180F);
 		renderState.submit(poseStack, nodeCollector, lightCoords, OverlayTexture.NO_OVERLAY, 0);
 		poseStack.popPose();
 	}

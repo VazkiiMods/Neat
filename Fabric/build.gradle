@@ -5,7 +5,11 @@ plugins {
 version = "${minecraft_version}-${build_number}-FABRIC"
 
 loom {
-    //accessWidenerPath = file("src/main/resources/neat.accesswidener")
+    def aw = file("src/main/resources/${mod_id}.accesswidener")
+    if (aw.exists()) {
+        accessWidenerPath = aw
+    }
+
     mixin.defaultRefmapName = "neat.refmap.json"
 
     runs {

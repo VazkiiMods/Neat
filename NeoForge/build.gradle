@@ -9,11 +9,10 @@ version = "${project.minecraft_version}-${project.build_number}-NEOFORGE"
 
 neoForge {
     version = project.neoforge_version
-    /*
-    validateAccessTransformers = true
-    accessTransformers = project.files('src/main/resources/META-INF/accesstransformer.cfg')
-
-     */
+    def at = project(':Xplat').file('src/main/resources/META-INF/accesstransformer.cfg')
+    if (at.exists()) {
+        accessTransformers.from(at.absolutePath)
+    }
 
     runs {
         configureEach {

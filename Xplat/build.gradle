@@ -10,7 +10,10 @@ neoForge {
     neoFormVersion = project.neo_form_version
 
     validateAccessTransformers = true
-    //todo accessTransformers = project.files('src/main/resources/META-INF/accesstransformer_xplat.cfg')
+    def at = file('src/main/resources/META-INF/accesstransformer.cfg')
+    if (at.exists()) {
+        accessTransformers.from(at.absolutePath)
+    }
 }
 
 dependencies {
