@@ -31,6 +31,8 @@ public class NeatRenderPipelines {
 			.withVertexBinding(0, DefaultVertexFormat.ENTITY)
 			.withPrimitiveTopology(PrimitiveTopology.QUADS)
 			.withDepthStencilState(new DepthStencilState(CompareOp.GREATER_THAN_OR_EQUAL, false))
+			//The below is needed to make the health bar brighter, but we can't use that yet, cuz OIT seems to apply its own color target and they don't match rn
+			//todo .withColorTargetState(new ColorTargetState(BlendFunction.TRANSLUCENT_PREMULTIPLIED_ALPHA))
 			.withShaderDefine("ALPHA_CUTOUT", 0.01F)
 			.buildSnippet();
 
