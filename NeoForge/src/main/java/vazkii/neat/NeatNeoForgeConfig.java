@@ -84,7 +84,7 @@ public class NeatNeoForgeConfig {
 			iconOffsetY = builder.comment("Offsets the healtbar icons on the y axis").define("icon_offset_y", 0.0);
 			decimalFormat = builder.comment("This value changes the decimal format of the HP. Only change this value if you are familiar with how the decimal format works!").define("decimal_format", "#.##");
 			blacklist = builder.comment("Blacklist uses entity IDs, not their display names. Use F3 to see them in the Neat bar.")
-					.defineList("blacklist", NeatConfig.DEFAULT_DISABLED, a -> true);
+					.defineList("blacklist", NeatConfig.DEFAULT_DISABLED, String::new, _ -> true);
 
 			builder.pop();
 		}

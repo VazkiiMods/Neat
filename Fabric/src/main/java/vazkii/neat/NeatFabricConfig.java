@@ -10,6 +10,7 @@ import me.shedaniel.cloth.clothconfig.shadowed.blue.endless.jankson.Comment;
 
 import net.minecraft.client.gui.screens.Screen;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Supplier;
 
@@ -124,7 +125,7 @@ public class NeatFabricConfig {
 			iconOffsetX = 0.0;
 			iconOffsetY = 0.0;
 			decimalFormat = "#.##";
-			blacklist = NeatConfig.DEFAULT_DISABLED;
+			blacklist = new ArrayList<>(NeatConfig.DEFAULT_DISABLED);
 		}
 
 		@Override
