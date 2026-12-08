@@ -41,7 +41,7 @@ public class HealthBarRenderer {
 			}
 			return 0xff000000 | r << 16 | g << 8 | b;
 		} else {
-			float health = Mth.clamp(entity.neat$getHealth(), 0.0F, entity.neat$getMaxHealth());
+			float health = Math.clamp(entity.neat$getHealth(), 0.0F, entity.neat$getMaxHealth());
 			float hue = Math.max(0.0F, (health / entity.neat$getMaxHealth()) / 3.0F - 0.07F);
 			return Mth.hsvToRgb(hue, 1.0F, 1.0F);
 		}

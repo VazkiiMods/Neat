@@ -1,15 +1,14 @@
 package vazkii.neat;
 
+import com.mojang.blaze3d.pipeline.RenderPipeline;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.renderpearl.api.pipeline.*;
 
 import net.minecraft.client.renderer.BindGroupLayouts;
-import net.minecraft.client.renderer.oit.OitPipelineSet;
-
-import vazkii.neat.mixin.accessors.RenderPipelinesAccessor;
 
 public class NeatRenderPipelines {
 
+	/*
 	public static final RenderPipeline NEAT_PIPELINE_BASE = RenderPipelinesAccessor.register(
 			RenderPipeline.builder(RenderPipelinesAccessor.getEntityEmissiveSnippet())
 					.withLocation("pipeline/entity_translucent_emissive_additive")
@@ -47,5 +46,7 @@ public class NeatRenderPipelines {
 					)
 					.build()
 	);
+
+	 */
 
 }

@@ -14,12 +14,12 @@ iconFile="assets/neat/icon.png"
 [[dependencies.neat]]
 modId="neoforge"
 type="required"
-versionRange="[26.3.0.76,)"
+versionRange="[26.4.0.0-beta,)"
 
 [[dependencies.neat]]
 modId="minecraft"
 type="required"
-versionRange="[26.3, 26.4)"
+versionRange="[26.4, 27.1)"
 
 [[mixins]]
 config="neat.mixins.json"
