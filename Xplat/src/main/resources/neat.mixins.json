@@ -10,7 +10,9 @@
     "EntityRendererMixin",
     "LivingEntityRendererMixin",
     "LivingEntityRenderStateMixin",
-    "MinecraftMixin"
+    "MinecraftMixin",
+    "accessors.RenderPipelinesAccessor",
+    "accessors.RenderTypeAccessor"
   ],
   "injectors": {
     "defaultRequire": 1

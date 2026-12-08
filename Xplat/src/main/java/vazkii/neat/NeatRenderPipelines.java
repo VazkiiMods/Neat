@@ -4,13 +4,14 @@ import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.renderpearl.api.pipeline.*;
 
 import net.minecraft.client.renderer.BindGroupLayouts;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.oit.OitPipelineSet;
+
+import vazkii.neat.mixin.accessors.RenderPipelinesAccessor;
 
 public class NeatRenderPipelines {
 
-	public static final RenderPipeline NEAT_PIPELINE_BASE = RenderPipelines.register(
-			RenderPipeline.builder(RenderPipelines.ENTITY_EMISSIVE_SNIPPET)
+	public static final RenderPipeline NEAT_PIPELINE_BASE = RenderPipelinesAccessor.register(
+			RenderPipeline.builder(RenderPipelinesAccessor.getEntityEmissiveSnippet())
 					.withLocation("pipeline/entity_translucent_emissive_additive")
 					.withShaderDefine("ALPHA_CUTOUT", 0.01F)
 					.withShaderDefine("PER_FACE_LIGHTING")
@@ -36,7 +37,7 @@ public class NeatRenderPipelines {
 			.withShaderDefine("ALPHA_CUTOUT", 0.01F)
 			.buildSnippet();
 
-	public static final OitPipelineSet OIT_NEAT_PIPELINE_SET = RenderPipelines.register(
+	public static final OitPipelineSet OIT_NEAT_PIPELINE_SET = RenderPipelinesAccessor.register(
 			OitPipelineSet.builder("neat_entity_emissive", RenderPipeline.builder(OIT_NEAT_SNIPPET).withCull(false))
 					.withAccumulateModifier(
 							accumulate -> accumulate

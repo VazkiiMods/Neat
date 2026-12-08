@@ -4,6 +4,8 @@ import net.minecraft.client.renderer.rendertype.RenderSetup;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.resources.Identifier;
 
+import vazkii.neat.mixin.accessors.RenderTypeAccessor;
+
 public class NeatRenderType {
 	//https://github.com/UpcraftLP/Orderly/blob/master/src/main/resources/assets/orderly/textures/ui/default_health_bar.png
 	public static final Identifier HEALTH_BAR_TEXTURE = Identifier.fromNamespaceAndPath(NeatConfig.MOD_ID, "textures/ui/health_bar_texture.png");
@@ -16,6 +18,6 @@ public class NeatRenderType {
 			.setOitPipelines(NeatRenderPipelines.OIT_NEAT_PIPELINE_SET)
 			.createRenderSetup();
 
-	public static final RenderType BAR_RENDER_TYPE = RenderType.create("neat_health_bar", BAR_SETUP);
+	public static final RenderType BAR_RENDER_TYPE = RenderTypeAccessor.create("neat_health_bar", BAR_SETUP);
 
 }

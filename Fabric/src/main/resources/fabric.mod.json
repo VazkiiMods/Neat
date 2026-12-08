@@ -37,12 +37,10 @@
   "mixins": [
     "neat.mixins.json"
   ],
-  "accessWidener": "neat.accesswidener",
-
   "depends": {
     "fabricloader": ">=0.19.0",
-    "cloth-config": ">=26.2.155",
-    "fabric-api": ">=0.152",
-    "minecraft": ">=26.2"
+    "cloth-config": ">=26.3.158",
+    "fabric-api": ">=0.161",
+    "minecraft": ">=26.3"
   }
 }

@@ -14,7 +14,7 @@ iconFile="assets/neat/icon.png"
 [[dependencies.neat]]
 modId="neoforge"
 type="required"
-versionRange="[26.3.0.22-beta,)"
+versionRange="[26.3.0.76,)"
 
 [[dependencies.neat]]
 modId="minecraft"
