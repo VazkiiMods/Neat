@@ -1,10 +1,6 @@
 package vazkii.neat;
 
-import com.mojang.blaze3d.pipeline.RenderPipeline;
-import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.renderpearl.api.pipeline.*;
-
-import net.minecraft.client.renderer.BindGroupLayouts;
 
 public class NeatRenderPipelines {
 
@@ -20,7 +16,7 @@ public class NeatRenderPipelines {
 					.withDepthStencilState(new DepthStencilState(CompareOp.GREATER_THAN_OR_EQUAL, false))
 					.build()
 	);
-
+	
 	public static final RenderPipeline.Snippet OIT_NEAT_SNIPPET = RenderPipeline.builder()
 			.withBindGroupLayout(BindGroupLayouts.DYNAMIC_TRANSFORMS)
 			.withBindGroupLayout(BindGroupLayouts.FOG)
@@ -35,7 +31,7 @@ public class NeatRenderPipelines {
 			//todo .withColorTargetState(new ColorTargetState(BlendFunction.TRANSLUCENT_PREMULTIPLIED_ALPHA))
 			.withShaderDefine("ALPHA_CUTOUT", 0.01F)
 			.buildSnippet();
-
+	
 	public static final OitPipelineSet OIT_NEAT_PIPELINE_SET = RenderPipelinesAccessor.register(
 			OitPipelineSet.builder("neat_entity_emissive", RenderPipeline.builder(OIT_NEAT_SNIPPET).withCull(false))
 					.withAccumulateModifier(
@@ -46,7 +42,7 @@ public class NeatRenderPipelines {
 					)
 					.build()
 	);
-
+	
 	 */
 
 }

@@ -37,13 +37,11 @@ dependencies {
 
     compileOnly project(":Xplat")
 
-    /*todo wait for them to release
+
     implementation("me.shedaniel.cloth:cloth-config-fabric:${cloth_config}") {
         exclude(group: "net.fabricmc.fabric-api")
     }
     implementation("com.terraformersmc:modmenu:${modmenu}")
-
-     */
 }
 
 compileJava {
